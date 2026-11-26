@@ -4,44 +4,31 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModelProvider
+import com.example.uts_barangku.data.local.AppDatabase
+import com.example.uts_barangku.data.local.SettingsDataStore
+import com.example.uts_barangku.data.repository.BukuRepository
+import com.example.uts_barangku.ui.BukuViewModel
+import com.example.uts_barangku.ui.BukuViewModelFactory
+import com.example.uts_barangku.ui.navigation.AppNavigation
 import com.example.uts_barangku.ui.theme.UTS_BarangkuTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // Susun lapisan data: Room + DataStore -> Repository -> ViewModel
+        val database = AppDatabase.getDatabase(applicationContext)
+        val settingsDataStore = SettingsDataStore(applicationContext)
+        val repository = BukuRepository(database.bukuDao(), settingsDataStore)
+        val factory = BukuViewModelFactory(repository)
+        val viewModel = ViewModelProvider(this, factory)[BukuViewModel::class.java]
+
         setContent {
             UTS_BarangkuTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Barangku",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                AppNavigation(viewModel = viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    UTS_BarangkuTheme {
-        Greeting("Barangku")
     }
 }
