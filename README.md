@@ -91,7 +91,7 @@ Dalam pengerjaan proyek ini, saya menggunakan AI (Claude) sebagai asisten pemrog
 **Peran saya:**
 - Menganalisis soal UTS dan menentukan kebutuhan aplikasi (data, skenario bisnis, ketentuan Kotlin + Jetpack Compose).
 - Menjadikan project saya sebelumnya (BarangKu: Room, DataStore, Navigation, ViewModel) sebagai acuan arsitektur dan pola kode.
-- Mengatur pembagian commit, menyiapkan repository GitHub, serta meninjau dan menguji aplikasi.
+- Menyiapkan repository GitHub, serta meninjau dan menguji aplikasi.
 
 **Bantuan AI:**
 - Menyesuaikan pola kode dari project BarangKu menjadi aplikasi Daftar Buku.
