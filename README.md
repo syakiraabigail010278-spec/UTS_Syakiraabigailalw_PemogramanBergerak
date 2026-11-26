@@ -84,6 +84,22 @@ app/src/main/java/com/example/uts_barangku/
 3. Tunggu proses **Gradle Sync** selesai.
 4. Jalankan di emulator atau HP Android (minimal Android 7.0 / API 24) dengan tombol **Run ▶**.
 
+## 🤖 Deklarasi Penggunaan AI
+
+Dalam pengerjaan proyek ini, saya menggunakan AI (Claude) sebagai asisten pemrograman.
+
+**Peran saya:**
+- Menganalisis soal UTS dan menentukan kebutuhan aplikasi (data, skenario bisnis, ketentuan Kotlin + Jetpack Compose).
+- Menjadikan project saya sebelumnya (BarangKu: Room, DataStore, Navigation, ViewModel) sebagai acuan arsitektur dan pola kode.
+- Mengatur pembagian commit, menyiapkan repository GitHub, serta meninjau dan menguji aplikasi.
+
+**Bantuan AI:**
+- Menyesuaikan pola kode dari project BarangKu menjadi aplikasi Daftar Buku.
+- Membantu mengatasi error build (kompatibilitas KSP dengan AGP 9).
+- Membantu menyusun dokumentasi README.
+
+Seluruh kode telah saya pelajari dan pahami, dan saya bertanggung jawab penuh atas isi proyek ini.
+
 ---
 
 👩‍💻 **Syakira Abigail Al Wahaby**
